@@ -1,90 +1,323 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Yuvii Thakur News Hub</title>
+<title>Yuvii Thakur News Hub — Live Hindi News</title>
+<meta name="description" content="Latest Breaking News, Uttar Pradesh News & India News by @nEWSWORLd_x">
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  body { background: #070d19; color: #e2e8f0; padding: 14px; }
-  .wrap { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
-  .card { background: #10192b; border: 1px solid #1e293b; border-radius: 18px; padding: 18px; box-shadow: 0 10px 28px rgba(0,0,0,0.4); }
-  .hero { background: linear-gradient(135deg, #0f172a, #172554); border: 1px solid #1d4ed855; }
-  .title { font-size: 1.05rem; font-weight: 800; color: #38bdf8; letter-spacing: 0.4px; }
-  .sub { font-size: 0.84rem; color: #94a3b8; margin-top: 4px; }
-  .big-clock { font-size: 2.8rem; font-weight: 800; text-align: center; letter-spacing: 2px; color: #f8fafc; margin: 8px 0 4px; font-variant-numeric: tabular-nums; }
-  .big-date { text-align: center; color: #38bdf8; font-size: 0.92rem; font-weight: 600; }
-  .news-grid { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
-  .news-card { background: #0b1220; border: 1px solid #1e293b; border-radius: 14px; overflow: hidden; }
-  .news-img { width: 100%; height: 180px; object-fit: cover; display: block; }
-  .news-body { padding: 12px 14px; }
-  .news-tag { font-size: 0.72rem; font-weight: 700; color: #38bdf8; text-transform: uppercase; }
-  .news-title { font-size: 0.98rem; font-weight: 700; color: #f8fafc; margin-top: 5px; line-height: 1.4; }
-  .news-sum { font-size: 0.84rem; color: #94a3b8; margin-top: 6px; line-height: 1.45; }
-  .news-btn { display: inline-block; margin-top: 10px; padding: 7px 14px; background: #2563eb; color: #fff; text-decoration: none; border-radius: 8px; font-size: 0.82rem; font-weight: 700; }
-  .footer { text-align: center; font-size: 0.8rem; color: #64748b; padding: 6px 0 14px; }
+  :root {
+    --bg: #060b16;
+    --surface: #0f172a;
+    --surface2: #162036;
+    --border: #1e293b;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #ef4444;
+    --blue: #38bdf8;
+    --btn: #2563eb;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif; }
+  body { background: var(--bg); color: var(--text); min-height: 100vh; }
+
+  /* Sticky Header */
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(6, 11, 22, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav {
+    max-width: 1040px; margin: 0 auto; padding: 12px 16px;
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .logo-badge {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: #fff; font-weight: 900; font-size: 0.95rem;
+    padding: 6px 10px; border-radius: 10px; letter-spacing: 0.5px;
+  }
+  .brand-text h1 { font-size: 1rem; font-weight: 800; color: #fff; line-height: 1.1; }
+  .brand-text span { font-size: 0.72rem; color: var(--blue); font-weight: 600; }
+  .clock-pill {
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 6px 11px; border-radius: 999px; font-size: 0.76rem;
+    color: var(--text); font-weight: 700; font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* Breaking Ticker */
+  .ticker-wrap {
+    background: linear-gradient(90deg, #991b1b, #b91c1c, #991b1b);
+    overflow: hidden; white-space: nowrap; padding: 7px 0;
+    font-size: 0.82rem; font-weight: 700; color: #fff;
+  }
+  .ticker {
+    display: inline-block; padding-left: 100%;
+    animation: scroll 28s linear infinite;
+  }
+  @keyframes scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+  }
+
+  .container { max-width: 1040px; margin: 0 auto; padding: 16px; }
+
+  /* Controls */
+  .controls {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+    justify-content: space-between; margin-bottom: 16px;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    background: var(--surface); border: 1px solid var(--border);
+    color: var(--muted); padding: 7px 14px; border-radius: 999px;
+    font-size: 0.8rem; font-weight: 700; cursor: pointer; transition: 0.2s;
+  }
+  .chip.active, .chip:hover { background: var(--btn); color: #fff; border-color: var(--btn); }
+  .search-box {
+    flex: 1; min-width: 200px; max-width: 340px;
+    background: var(--surface); border: 1px solid var(--border);
+    color: var(--text); padding: 8px 14px; border-radius: 999px;
+    font-size: 0.85rem; outline: none;
+  }
+  .search-box:focus { border-color: var(--blue); }
+
+  /* Hero Story */
+  .hero-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 18px; overflow: hidden; margin-bottom: 18px;
+    display: grid; grid-template-columns: 1.2fr 1fr;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+  }
+  .hero-img { width: 100%; height: 100%; min-height: 240px; max-height: 340px; object-fit: cover; display: block; background: var(--surface2); }
+  .hero-body { padding: 20px; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+  .tag-badge {
+    display: inline-block; width: fit-content;
+    background: rgba(239, 68, 68, 0.16); color: #f87171;
+    border: 1px solid rgba(239, 68, 68, 0.35);
+    padding: 4px 10px; border-radius: 6px; font-size: 0.7rem; font-weight: 800;
+    letter-spacing: 0.5px; text-transform: uppercase;
+  }
+  .hero-title { font-size: 1.28rem; font-weight: 800; line-height: 1.38; color: #fff; }
+  .hero-sum { font-size: 0.9rem; color: var(--muted); line-height: 1.5; }
+
+  /* News Grid */
+  .section-head {
+    display: flex; justify-content: space-between; align-items: center;
+    margin: 6px 0 12px; font-size: 0.95rem; font-weight: 800; color: var(--blue);
+  }
+  .grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 14px;
+  }
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;
+    transition: transform 0.18s ease, border-color 0.18s ease;
+  }
+  .card:hover { transform: translateY(-3px); border-color: #334155; }
+  .card-img { width: 100%; height: 175px; object-fit: cover; display: block; background: var(--surface2); }
+  .card-body { padding: 14px; display: flex; flex-direction: column; flex: 1; gap: 8px; }
+  .card-tag { font-size: 0.7rem; font-weight: 800; color: var(--blue); text-transform: uppercase; letter-spacing: 0.4px; }
+  .card-title { font-size: 0.98rem; font-weight: 700; color: #fff; line-height: 1.42; }
+  .card-sum { font-size: 0.83rem; color: var(--muted); line-height: 1.45; }
+  .card-actions {
+    margin-top: auto; padding-top: 10px;
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  }
+  .btn-read {
+    display: inline-block; padding: 8px 14px; background: var(--btn);
+    color: #fff; text-decoration: none; border-radius: 9px;
+    font-size: 0.8rem; font-weight: 700;
+  }
+  .btn-read:hover { background: #1d4ed8; }
+  .btn-share {
+    padding: 8px 12px; background: var(--surface2); border: 1px solid var(--border);
+    color: var(--text); border-radius: 9px; font-size: 0.78rem; font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* TG Promo Banner */
+  .promo {
+    margin-top: 22px; background: linear-gradient(135deg, #0f172a, #172554);
+    border: 1px solid #1d4ed855; border-radius: 18px; padding: 18px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+  }
+  .promo h3 { font-size: 1rem; color: #fff; }
+  .promo p { font-size: 0.83rem; color: var(--muted); margin-top: 3px; }
+  .tg-btn {
+    background: #0ea5e9; color: #fff; text-decoration: none;
+    padding: 10px 18px; border-radius: 10px; font-weight: 800; font-size: 0.85rem;
+  }
+
+  footer {
+    text-align: center; padding: 20px 12px 28px; color: #64748b; font-size: 0.8rem;
+  }
+  .empty { text-align: center; padding: 36px 16px; color: var(--muted); font-size: 0.9rem; }
+
+  @media (max-width: 720px) {
+    .hero-card { grid-template-columns: 1fr; }
+    .hero-img { max-height: 220px; }
+    .hero-title { font-size: 1.12rem; }
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="card hero">
-    <div class="title">⚡ YUVII THAKUR NEWS HUB</div>
-    <div class="sub">Owner: @YUVII_THAKUR • Channel: @nEWSWORLd_x</div>
-  </div>
 
-  <div class="card">
-    <div class="title">🕒 LIVE INDIA CLOCK (IST)</div>
-    <div class="big-clock" id="istClock">00:00:00</div>
-    <div class="big-date" id="istDate">Loading...</div>
-  </div>
-
-  <div class="card">
-    <div class="title">📰 LATEST FULL NEWS</div>
-    <div class="news-grid" id="newsGrid">
-      <div class="sub">Loading latest news...</div>
+<header>
+  <div class="nav">
+    <div class="brand">
+      <div class="logo-badge">NEWS</div>
+      <div class="brand-text">
+        <h1>Yuvii Thakur Hub</h1>
+        <span>@nEWSWORLd_x • Live Updates</span>
+      </div>
     </div>
+    <div class="clock-pill" id="istClock">--:--:-- IST</div>
+  </div>
+  <div class="ticker-wrap">
+    <div class="ticker" id="tickerText">🔴 LIVE: Loading breaking news from @nEWSWORLd_x ...</div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="controls">
+    <div class="chips">
+      <button class="chip active" onclick="setCat('ALL', this)">All News</button>
+      <button class="chip" onclick="setCat('UP', this)">Uttar Pradesh</button>
+      <button class="chip" onclick="setCat('INDIA', this)">India</button>
+    </div>
+    <input type="text" class="search-box" id="searchBox" placeholder="🔍 Search news..." oninput="render()">
   </div>
 
-  <div class="footer">— @YUVII_THAKUR • @nEWSWORLd_x</div>
+  <div id="heroWrap"></div>
+
+  <div class="section-head">
+    <span>📰 Latest Headlines</span>
+    <span id="countText" style="color:#94a3b8;font-size:0.78rem;"></span>
+  </div>
+  <div class="grid" id="newsGrid">
+    <div class="empty">News load ho rahi hai...</div>
+  </div>
+
+  <div class="promo">
+    <div>
+      <h3>⚡ Telegram Channel Join Karo</h3>
+      <p>Har minute ki taza khabar seedha apne Telegram par paane ke liye @nEWSWORLd_x join karein.</p>
+    </div>
+    <a class="tg-btn" href="https://t.me/nEWSWORLd_x" target="_blank">Join @nEWSWORLd_x →</a>
+  </div>
 </div>
 
+<footer>
+  © 2026 Yuvii Thakur News Hub • @YUVII_THAKUR • @nEWSWORLd_x
+</footer>
+
 <script>
+let allNews = [];
+let activeCat = "ALL";
+
 function updateClock() {
-  const now = new Date();
-  document.getElementById("istClock").textContent = new Intl.DateTimeFormat("en-IN", {
+  const t = new Intl.DateTimeFormat("en-IN", {
     timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true
-  }).format(now).toUpperCase();
-  document.getElementById("istDate").textContent = new Intl.DateTimeFormat("en-IN", {
-    timeZone: "Asia/Kolkata", weekday: "long", day: "numeric", month: "long", year: "numeric"
-  }).format(now);
+  }).format(new Date()).toUpperCase();
+  document.getElementById("istClock").textContent = t + " IST";
 }
+
+function setCat(cat, el) {
+  activeCat = cat;
+  document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+  el.classList.add("active");
+  render();
+}
+
+function shareNews(title, link) {
+  const txt = `${title}\n\nRead more: ${link}\n— @nEWSWORLd_x`;
+  if (navigator.share) {
+    navigator.share({ title, text: txt, url: link }).catch(() => {});
+  } else {
+    navigator.clipboard.writeText(txt).then(() => alert("Link copy ho gaya!"));
+  }
+}
+
+function esc(s) {
+  return (s || "").replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+function render() {
+  const q = document.getElementById("searchBox").value.trim().toLowerCase();
+  const filtered = allNews.filter(n => {
+    const tag = (n.tag || "").toLowerCase();
+    const title = (n.title || "").toLowerCase();
+    const sum = (n.summary || "").toLowerCase();
+    const catOk = activeCat === "ALL" ||
+      (activeCat === "UP" && (tag.includes("uttar") || tag.includes("ᴜᴛᴛᴀʀ") || title.includes("यूपी") || title.includes("उत्तर प्रदेश"))) ||
+      (activeCat === "INDIA" && (tag.includes("india") || tag.includes("ɪɴᴅɪᴀ") || !tag.includes("uttar")));
+    const qOk = !q || title.includes(q) || sum.includes(q) || tag.includes(q);
+    return catOk && qOk;
+  });
+
+  document.getElementById("countText").textContent = `${filtered.length} articles`;
+  const heroWrap = document.getElementById("heroWrap");
+  const grid = document.getElementById("newsGrid");
+
+  if (!filtered.length) {
+    heroWrap.innerHTML = "";
+    grid.innerHTML = '<div class="empty">Koi news nahi mili. Thodi der baad refresh karo!</div>';
+    return;
+  }
+
+  const [top, ...rest] = filtered;
+  heroWrap.innerHTML = `
+    <div class="hero-card">
+      ${top.img ? `<img class="hero-img" src="${esc(top.img)}" onerror="this.style.display='none'">` : ""}
+      <div class="hero-body">
+        <span class="tag-badge">🔥 TOP STORY • ${esc(top.tag || "NEWS")}</span>
+        <div class="hero-title">${esc(top.title)}</div>
+        ${top.summary ? `<div class="hero-sum">${esc(top.summary)}</div>` : ""}
+        <div class="card-actions" style="padding-top:4px;margin-top:4px;justify-content:flex-start;">
+          <a class="btn-read" href="${esc(top.link)}" target="_blank">Read Full News →</a>
+          <button class="btn-share" onclick="shareNews(${JSON.stringify(top.title)}, ${JSON.stringify(top.link)})">Share</button>
+        </div>
+      </div>
+    </div>
+  `;
+
+  grid.innerHTML = rest.map(n => `
+    <div class="card">
+      ${n.img ? `<img class="card-img" src="${esc(n.img)}" onerror="this.style.display='none'">` : ""}
+      <div class="card-body">
+        <div class="card-tag">${esc(n.tag || "NEWS")}</div>
+        <div class="card-title">${esc(n.title)}</div>
+        ${n.summary ? `<div class="card-sum">${esc(n.summary)}</div>` : ""}
+        <div class="card-actions">
+          <a class="btn-read" href="${esc(n.link)}" target="_blank">Read Full News →</a>
+          <button class="btn-share" onclick="shareNews(${JSON.stringify(n.title)}, ${JSON.stringify(n.link)})">Share</button>
+        </div>
+      </div>
+    </div>
+  `).join("");
+}
+
 async function loadNews() {
   try {
     const res = await fetch("news.json?t=" + Date.now());
-    const items = await res.json();
-    const grid = document.getElementById("newsGrid");
-    if (!items.length) {
-      grid.innerHTML = '<div class="sub">Abhi news sync ho rahi hai. Thodi der me refresh karo!</div>';
-      return;
+    allNews = await res.json();
+    if (allNews.length) {
+      document.getElementById("tickerText").textContent =
+        allNews.slice(0, 6).map(n => `🔴 ${n.title}`).join("   •   ");
     }
-    grid.innerHTML = items.map(n => `
-      <div class="news-card">
-        ${n.img ? `<img class="news-img" src="${n.img}" onerror="this.style.display='none'">` : ""}
-        <div class="news-body">
-          <div class="news-tag">${n.tag || "NEWS"}</div>
-          <div class="news-title">${n.title}</div>
-          ${n.summary ? `<div class="news-sum">${n.summary}</div>` : ""}
-          <a class="news-btn" href="${n.link}" target="_blank">Read Full News →</a>
-        </div>
-      </div>
-    `).join("");
+    render();
   } catch (e) {
-    document.getElementById("newsGrid").innerHTML = '<div class="sub">News load error.</div>';
+    document.getElementById("newsGrid").innerHTML = '<div class="empty">News load nahi hui. Refresh karo.</div>';
   }
 }
+
 updateClock();
 setInterval(updateClock, 1000);
 loadNews();
+setInterval(loadNews, 120000);
 </script>
 </body>
 </html>
