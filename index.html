@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yuvii Thakur News Hub</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { background: #070d19; color: #e2e8f0; padding: 14px; }
+  .wrap { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+  .card { background: #10192b; border: 1px solid #1e293b; border-radius: 18px; padding: 18px; box-shadow: 0 10px 28px rgba(0,0,0,0.4); }
+  .hero { background: linear-gradient(135deg, #0f172a, #172554); border: 1px solid #1d4ed855; }
+  .title { font-size: 1.05rem; font-weight: 800; color: #38bdf8; letter-spacing: 0.4px; }
+  .sub { font-size: 0.84rem; color: #94a3b8; margin-top: 4px; }
+  .big-clock { font-size: 2.8rem; font-weight: 800; text-align: center; letter-spacing: 2px; color: #f8fafc; margin: 8px 0 4px; font-variant-numeric: tabular-nums; }
+  .big-date { text-align: center; color: #38bdf8; font-size: 0.92rem; font-weight: 600; }
+  .news-grid { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
+  .news-card { background: #0b1220; border: 1px solid #1e293b; border-radius: 14px; overflow: hidden; }
+  .news-img { width: 100%; height: 180px; object-fit: cover; display: block; }
+  .news-body { padding: 12px 14px; }
+  .news-tag { font-size: 0.72rem; font-weight: 700; color: #38bdf8; text-transform: uppercase; }
+  .news-title { font-size: 0.98rem; font-weight: 700; color: #f8fafc; margin-top: 5px; line-height: 1.4; }
+  .news-sum { font-size: 0.84rem; color: #94a3b8; margin-top: 6px; line-height: 1.45; }
+  .news-btn { display: inline-block; margin-top: 10px; padding: 7px 14px; background: #2563eb; color: #fff; text-decoration: none; border-radius: 8px; font-size: 0.82rem; font-weight: 700; }
+  .footer { text-align: center; font-size: 0.8rem; color: #64748b; padding: 6px 0 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card hero">
+    <div class="title">⚡ YUVII THAKUR NEWS HUB</div>
+    <div class="sub">Owner: @YUVII_THAKUR • Channel: @nEWSWORLd_x</div>
+  </div>
+
+  <div class="card">
+    <div class="title">🕒 LIVE INDIA CLOCK (IST)</div>
+    <div class="big-clock" id="istClock">00:00:00</div>
+    <div class="big-date" id="istDate">Loading...</div>
+  </div>
+
+  <div class="card">
+    <div class="title">📰 LATEST FULL NEWS</div>
+    <div class="news-grid" id="newsGrid">
+      <div class="sub">Loading latest news...</div>
+    </div>
+  </div>
+
+  <div class="footer">— @YUVII_THAKUR • @nEWSWORLd_x</div>
+</div>
+
+<script>
+function updateClock() {
+  const now = new Date();
+  document.getElementById("istClock").textContent = new Intl.DateTimeFormat("en-IN", {
+    timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true
+  }).format(now).toUpperCase();
+  document.getElementById("istDate").textContent = new Intl.DateTimeFormat("en-IN", {
+    timeZone: "Asia/Kolkata", weekday: "long", day: "numeric", month: "long", year: "numeric"
+  }).format(now);
+}
+async function loadNews() {
+  try {
+    const res = await fetch("news.json?t=" + Date.now());
+    const items = await res.json();
+    const grid = document.getElementById("newsGrid");
+    if (!items.length) {
+      grid.innerHTML = '<div class="sub">Abhi news sync ho rahi hai. Thodi der me refresh karo!</div>';
+      return;
+    }
+    grid.innerHTML = items.map(n => `
+      <div class="news-card">
+        ${n.img ? `<img class="news-img" src="${n.img}" onerror="this.style.display='none'">` : ""}
+        <div class="news-body">
+          <div class="news-tag">${n.tag || "NEWS"}</div>
+          <div class="news-title">${n.title}</div>
+          ${n.summary ? `<div class="news-sum">${n.summary}</div>` : ""}
+          <a class="news-btn" href="${n.link}" target="_blank">Read Full News →</a>
+        </div>
+      </div>
+    `).join("");
+  } catch (e) {
+    document.getElementById("newsGrid").innerHTML = '<div class="sub">News load error.</div>';
+  }
+}
+updateClock();
+setInterval(updateClock, 1000);
+loadNews();
+</script>
+</body>
+</html>
